@@ -8,8 +8,8 @@ const line: string =
 if (line.trim() !== line || line.length === 0) {
   throw new Error("Entry line must be non-empty and already trimmed.");
 }
-if (line.includes("\n") || line.includes("\r")) {
-  throw new Error("Entry line must be a single line.");
+if (/[\r\n\t]/.test(line) || line.includes("  ")) {
+  throw new Error("Entry line must be a single clean line.");
 }
 if (line.length > 140) {
   throw new Error(`Entry line is ${line.length} characters; the limit is 140.`);
